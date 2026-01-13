@@ -1,0 +1,28 @@
+codes = {
+    'A': '._',   'B': '_...', 'C': '_._.', 'D': '_..',  'E': '.',
+    'F': '.._.', 'G': '__.',  'H': '....', 'I': '..',   'J': '.___',
+    'K': '_._',  'L': '._..', 'M': '__',   'N': '_.',   'O': '___',
+    'P': '.__.', 'Q': '__._', 'R': '._.',  'S': '...',  'T': '_',
+    'U': '.._',  'V': '..._', 'W': '.__',  'X': '_.._',
+    'Y': '_.__', 'Z': '__..'
+}
+
+encrypted = input().strip()
+results = []
+
+def decode(index, word):
+    if index == len(encrypted):
+        results.append(word)
+        return
+
+    # Try every letter
+    for letter, code in codes.items():
+        if encrypted.startswith(code, index):
+            decode(index + len(code), word + letter)
+
+decode(0, "")
+
+# Print results alphabetically
+for w in sorted(results):
+    print(w)
+
